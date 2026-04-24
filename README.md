@@ -1,36 +1,47 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# CheerUpYong - 나 키우기
 
-## Getting Started
+자기 성장을 게임화한 캐릭터 육성 웹서비스. 개발 로드맵 클리어 + 일상 활동으로 픽셀 아트 캐릭터를 성장시킵니다.
 
-First, run the development server:
+## 주요 기능
+
+- **픽셀 아트 캐릭터** - 10단계 성장 (씨앗 ~ 마스터, Lv.1~100)
+- **알고리즘 로드맵** - LeetCode 기반 12카테고리 48항목, 반복 풀이 카운팅
+- **백엔드 로드맵** - 인터넷 기초부터 아키텍처까지 10카테고리 46항목
+- **GitHub 스캔** - 특정 레포의 커밋 diff를 Gemini AI로 분석하여 로드맵 자동 클리어
+- **학습 달력** - 날짜별 알고리즘 풀이 기록
+- **커스텀 퀘스트** - 개발/운동/학습/일상 카테고리
+
+## 시작하기
+
+```bash
+git clone https://github.com/yonggari-coder/CheerUpYong.git
+cd CheerUpYong
+npm install
+```
+
+### 환경 변수 설정
+
+```bash
+cp .env.sample .env.local
+```
+
+`.env.local`에 API 키를 입력하세요:
+
+- `GEMINI_API_KEY` - [Google AI Studio](https://aistudio.google.com/apikey)에서 발급
+- `GITHUB_TOKEN` - [GitHub Settings > Developer settings > Personal access tokens](https://github.com/settings/tokens)에서 발급
+
+### 실행
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+http://localhost:3000 에서 확인할 수 있습니다.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 기술 스택
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Next.js (App Router, TypeScript)
+- Tailwind CSS
+- Gemini API (커밋 분석)
+- GitHub API (커밋 diff 수집)
+- LocalStorage (데이터 저장)
